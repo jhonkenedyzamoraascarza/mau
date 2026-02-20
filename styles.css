@@ -1,0 +1,610 @@
+/* ========================================
+   MAU — Memorial Pet Day Page
+   ======================================== */
+
+/* Reset & Base */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Lora', Georgia, serif;
+    background: #fdf8f0;
+    color: #4a3728;
+    overflow-x: hidden;
+    line-height: 1.8;
+}
+
+/* ========================================
+   FLOATING PAW PRINTS
+   ======================================== */
+.paw-prints {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.paw {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.08;
+    animation: floatPaw 20s linear infinite;
+}
+
+.p1 { left: 5%; animation-delay: 0s; font-size: 1.2rem; }
+.p2 { left: 15%; animation-delay: 3s; font-size: 1.8rem; }
+.p3 { left: 30%; animation-delay: 6s; font-size: 1rem; }
+.p4 { left: 50%; animation-delay: 9s; font-size: 2rem; }
+.p5 { left: 65%; animation-delay: 2s; font-size: 1.4rem; }
+.p6 { left: 80%; animation-delay: 5s; font-size: 1.6rem; }
+.p7 { left: 90%; animation-delay: 8s; font-size: 1.1rem; }
+.p8 { left: 40%; animation-delay: 11s; font-size: 1.3rem; }
+
+@keyframes floatPaw {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.08;
+    }
+    90% {
+        opacity: 0.08;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   SCROLL ANIMATIONS
+   ======================================== */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fce4d6 0%, #f9d5c5 25%, #fbe1d0 50%, #f0c9b6 75%, #e8bfaa 100%);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255, 182, 150, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 50%, rgba(232, 160, 140, 0.2) 0%, transparent 50%);
+    animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+    0% { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1.1) rotate(5deg); }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: url('pet-day-illustrations.jpg') center/cover no-repeat;
+    opacity: 0.12;
+    filter: blur(2px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-date {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: #c4725c;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    animation: fadeInDown 1s ease-out 0.3s both;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: #6b3a2a;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 2px 20px rgba(107, 58, 42, 0.15);
+    animation: fadeInDown 1s ease-out 0.6s both;
+}
+
+.hero-subtitle {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    color: #8b5e4b;
+    margin-bottom: 3rem;
+    animation: fadeInDown 1s ease-out 0.9s both;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fadeInDown 1s ease-out 1.5s both;
+}
+
+.scroll-arrow {
+    font-size: 1.8rem;
+    color: #c4725c;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    color: #b06b56;
+    letter-spacing: 1px;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(12px); }
+}
+
+/* ========================================
+   IMAGE TRANSITION SECTIONS
+   ======================================== */
+.image-transition {
+    position: relative;
+    height: 60vh;
+    min-height: 350px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.img-clip img {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    object-fit: cover;
+    transition: transform 1.5s ease-out;
+}
+
+/* Each clip shows a different quadrant of the illustration */
+.clip-top-left img {
+    top: 0;
+    left: 0;
+    object-position: top left;
+    transform-origin: top left;
+}
+
+.clip-top-right img {
+    top: 0;
+    right: 0;
+    left: auto;
+    object-position: top right;
+    transform-origin: top right;
+}
+
+.clip-bottom-left img {
+    bottom: 0;
+    left: 0;
+    top: auto;
+    object-position: bottom left;
+    transform-origin: bottom left;
+}
+
+.clip-bottom-right img {
+    bottom: 0;
+    right: 0;
+    left: auto;
+    top: auto;
+    object-position: bottom right;
+    transform-origin: bottom right;
+}
+
+.transition-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+/* Gradient overlays for readability */
+.transition-1 .transition-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(253, 248, 240, 0.85) 0%,
+        rgba(253, 248, 240, 0.3) 30%,
+        rgba(253, 248, 240, 0.3) 70%,
+        rgba(253, 248, 240, 0.85) 100%
+    );
+}
+
+.transition-2 .transition-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(253, 248, 240, 0.85) 0%,
+        rgba(252, 228, 214, 0.35) 30%,
+        rgba(252, 228, 214, 0.35) 70%,
+        rgba(253, 248, 240, 0.85) 100%
+    );
+}
+
+.transition-3 .transition-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(253, 248, 240, 0.85) 0%,
+        rgba(240, 230, 220, 0.35) 30%,
+        rgba(240, 230, 220, 0.35) 70%,
+        rgba(253, 248, 240, 0.85) 100%
+    );
+}
+
+.transition-4 .transition-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(253, 248, 240, 0.85) 0%,
+        rgba(255, 220, 200, 0.35) 30%,
+        rgba(255, 220, 200, 0.35) 70%,
+        rgba(253, 248, 240, 0.85) 100%
+    );
+}
+
+/* Parallax-like sub-animation on scroll */
+.image-transition.in-view .img-clip img {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   LETTER SECTIONS
+   ======================================== */
+.letter-section {
+    position: relative;
+    z-index: 3;
+    padding: 5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdf8f0;
+}
+
+.letter-card {
+    max-width: 680px;
+    width: 100%;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(253, 248, 240, 0.95));
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    box-shadow:
+        0 4px 30px rgba(107, 58, 42, 0.08),
+        0 1px 3px rgba(107, 58, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(196, 114, 92, 0.12);
+    position: relative;
+}
+
+.letter-card::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border: 1px dashed rgba(196, 114, 92, 0.15);
+    border-radius: 14px;
+    pointer-events: none;
+}
+
+.letter-card p {
+    font-family: 'Lora', serif;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 2;
+    color: #4a3728;
+    margin-bottom: 1.5rem;
+}
+
+.letter-card p:last-child {
+    margin-bottom: 0;
+}
+
+.letter-greeting {
+    font-family: 'Dancing Script', cursive !important;
+    font-size: clamp(1.8rem, 4vw, 2.4rem) !important;
+    color: #c4725c !important;
+    margin-bottom: 2rem !important;
+}
+
+.letter-card em {
+    color: #b06b56;
+    font-style: italic;
+}
+
+.letter-card strong {
+    color: #6b3a2a;
+    font-weight: 600;
+}
+
+/* ========================================
+   CLOSING SECTION
+   ======================================== */
+.closing-section {
+    position: relative;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #fdf8f0 0%, #f5e6d8 40%, #eddcd0 100%);
+    overflow: hidden;
+    min-height: 80vh;
+}
+
+.closing-photo-wrapper {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 3rem;
+}
+
+.photo-frame {
+    position: relative;
+    width: clamp(220px, 50vw, 340px);
+    height: clamp(220px, 50vw, 340px);
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid rgba(196, 114, 92, 0.3);
+    box-shadow:
+        0 8px 40px rgba(107, 58, 42, 0.2),
+        0 0 0 12px rgba(196, 114, 92, 0.08),
+        0 0 0 24px rgba(196, 114, 92, 0.04);
+    animation: photoFloat 6s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.mau-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 2s ease;
+}
+
+.photo-frame:hover .mau-photo {
+    transform: scale(1.08);
+}
+
+.photo-glow {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle, rgba(255, 200, 170, 0.4) 0%, transparent 70%);
+    pointer-events: none;
+    animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.closing-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.letter-sign {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: #8b5e4b;
+    margin-bottom: 0.5rem;
+}
+
+.letter-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 700;
+    color: #6b3a2a;
+    line-height: 1.2;
+    text-shadow: 0 2px 15px rgba(107, 58, 42, 0.15);
+}
+
+.paw-icon {
+    display: inline-block;
+    animation: pawWiggle 2s ease-in-out infinite;
+}
+
+@keyframes pawWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+/* Floating hearts */
+.closing-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0;
+    animation: heartFloat 8s ease-in-out infinite;
+}
+
+.h1 { left: 10%; bottom: 20%; animation-delay: 0s; font-size: 1.2rem; }
+.h2 { left: 25%; bottom: 30%; animation-delay: 1.5s; font-size: 1rem; }
+.h3 { right: 20%; bottom: 15%; animation-delay: 3s; font-size: 1.8rem; }
+.h4 { right: 10%; bottom: 35%; animation-delay: 4.5s; font-size: 1.1rem; }
+.h5 { left: 50%; bottom: 10%; animation-delay: 2s; font-size: 1.4rem; }
+
+@keyframes heartFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+    20% {
+        opacity: 0.7;
+        transform: translateY(-30px) scale(1);
+    }
+    80% {
+        opacity: 0.5;
+        transform: translateY(-120px) scale(0.8);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-180px) scale(0.3);
+    }
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+    background: linear-gradient(180deg, #eddcd0 0%, #e2c8b8 100%);
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.footer p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: #6b3a2a;
+    margin-bottom: 0.5rem;
+}
+
+.footer-sub {
+    font-family: 'Lora', serif !important;
+    font-size: 0.95rem !important;
+    font-style: italic;
+    color: #8b5e4b !important;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    .letter-card {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+    }
+
+    .letter-card::before {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        border-radius: 12px;
+    }
+
+    .image-transition {
+        height: 45vh;
+        min-height: 280px;
+    }
+
+    .letter-section {
+        padding: 3rem 1rem;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+}
+
+@media (max-width: 480px) {
+    .letter-card {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .image-transition {
+        height: 35vh;
+        min-height: 220px;
+    }
+
+    .letter-section {
+        padding: 2.5rem 0.8rem;
+    }
+}
+
+/* ========================================
+   SELECTION STYLING
+   ======================================== */
+::selection {
+    background: rgba(196, 114, 92, 0.25);
+    color: #4a3728;
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fdf8f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(196, 114, 92, 0.4);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(196, 114, 92, 0.6);
+}
